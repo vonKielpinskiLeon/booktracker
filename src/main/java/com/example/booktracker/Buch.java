@@ -1,16 +1,29 @@
 package com.example.booktracker;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
+@Entity
 public class Buch {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     private String titel;
     private String autor;
     private int bewertung;
+
+    public Buch(){}
 
     public Buch(String titel, String autor, int bewertung){
         this.titel = titel;
         this.autor = autor;
         this.bewertung = bewertung;
     }
+
+    public Long getId() { return id ; }
 
     public String getTitel(){
         return titel;
@@ -22,5 +35,21 @@ public class Buch {
 
     public int getBewertung(){
         return bewertung;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setTitel(String titel) {
+        this.titel = titel;
+    }
+
+    public void setAutor(String autor) {
+        this.autor = autor;
+    }
+
+    public void setBewertung(int bewertung) {
+        this.bewertung = bewertung;
     }
 }
