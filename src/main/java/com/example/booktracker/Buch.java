@@ -10,7 +10,6 @@ public class Buch {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     private String titel;
     private String autor;
     private int bewertung;

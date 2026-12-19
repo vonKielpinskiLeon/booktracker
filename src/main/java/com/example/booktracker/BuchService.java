@@ -16,4 +16,12 @@ public class BuchService {
     public Iterable<Buch> getAll(){
         return repo.findAll();
     }
+
+    public boolean delete(Long id){
+        if(!repo.existsById(id)){
+            return false;
+        }
+        repo.deleteById(id);
+        return true;
+    }
 }

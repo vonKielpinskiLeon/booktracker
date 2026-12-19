@@ -1,10 +1,8 @@
 package com.example.booktracker;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
 
@@ -22,5 +20,15 @@ public class BuchController {
     @PostMapping("/")
     public Buch createBuch(@RequestBody Buch buch){
         return service.save(buch);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteBuch(@PathVariable Long id){
+        boolean geloescht = service.delete(id);
+        if(geloescht){
+            return ResponseEntity.noContent().build();
+        } else{
+            return ResponseEntity.notFound().build();
+        }
     }
 }
