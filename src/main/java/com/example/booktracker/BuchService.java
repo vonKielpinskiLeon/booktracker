@@ -24,4 +24,13 @@ public class BuchService {
         repo.deleteById(id);
         return true;
     }
+
+    public Buch update(Long id, Buch neuesBuch) {
+        return repo.findById(id).map(buch -> {
+            buch.setTitel(neuesBuch.getTitel());
+            buch.setAutor(neuesBuch.getAutor());
+            buch.setBewertung(neuesBuch.getBewertung());
+            return repo.save(buch);
+        }).orElse(null);
+    }
 }

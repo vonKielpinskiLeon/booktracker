@@ -31,4 +31,14 @@ public class BuchController {
             return ResponseEntity.notFound().build();
         }
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Buch> updateBuch(@PathVariable Long id, @RequestBody Buch buch) {
+        Buch aktualisiert = service.update(id, buch);
+        if (aktualisiert != null) {
+            return ResponseEntity.ok(aktualisiert);
+        } else {
+            return ResponseEntity.notFound().build();
+        }
+    }
 }
