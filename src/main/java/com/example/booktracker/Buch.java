@@ -13,6 +13,7 @@ public class Buch {
     private String titel;
     private String autor;
     private int bewertung;
+    private String status;
 
     public Buch(){}
 
@@ -36,6 +37,8 @@ public class Buch {
         return bewertung;
     }
 
+    public String getStatus() { return status; }
+
     public void setId(Long id) {
         this.id = id;
     }
@@ -44,11 +47,11 @@ public class Buch {
         this.titel = titel;
     }
 
-    public void setAutor(String autor) {
-        this.autor = autor;
-    }
+    public void setAutor(String autor) { this.autor = autor; }
 
     public void setBewertung(int bewertung) {
         this.bewertung = bewertung;
     }
+
+    public void setStatus(String status) { this.status = status; }
 }

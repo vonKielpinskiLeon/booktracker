@@ -30,6 +30,7 @@ public class BuchService {
             buch.setTitel(neuesBuch.getTitel());
             buch.setAutor(neuesBuch.getAutor());
             buch.setBewertung(neuesBuch.getBewertung());
+            buch.setStatus(neuesBuch.getStatus());
             return repo.save(buch);
         }).orElse(null);
     }
